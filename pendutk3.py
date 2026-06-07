@@ -87,7 +87,7 @@ tk.Label(menu_jeu_mot_mystere_frame,
          font=("Arial",16),
          bg="lightblue"
          ).pack(pady=20)
-
+"'"
 btn_jeu_mystere=tk.Button(menu_jeu_mot_mystere_frame,
                           text="Le mot mystère",
                           font=("Arial",14),
