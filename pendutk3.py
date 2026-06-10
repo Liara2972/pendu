@@ -335,12 +335,6 @@ def main_jeu():
     update_liste_lettres_essayees_label()
     #messages(message)
 main_jeu()
-# fonction pour changer l'affichage du mot à trou dans le label
-
-
-
-
-
 
 show_frame(menu_principal_frame)
 
