@@ -1,19 +1,33 @@
 import tkinter as tk
 import sys
 import jeu
-
-
-nombre_caracteres_uniques,_=jeu.calcul_du_nombre_caracteres_uniques(jeu.mystere)
+# on crée un objet de class Jeu qui est dans le fichier jeu.py
+nouveau_jeu =jeu.Jeu()
+#nombre_caracteres_uniques,_=jeu.calcul_du_nombre_caracteres_uniques()
 #------------------------
 # FONCTIONS DES WIDGETS
 #-------------------------
+def lancer_jeu():
+    #on crée une variable globale sinon la variable n'est definie que dans
+    # la fonction et est locale donc inutilisable dans les autres fonctions
+    global nouveau_jeu
+
+    nouveau_jeu = jeu.Jeu()
+    clr_jeux_python_frame()    
+    show_frame(jeu_python_frame)
+    
+    mot=nouveau_jeu.mot_trous_a_afficher()
+    mot_a_trous_label.config(text=mot)
+    
+    nbre_essais_restants_label.config(text=f"Nombre d'essais restants: {nouveau_jeu.essai}")
+
+
 def bouton_quitter():
     sys.exit()
 
 
-
 def update_mot_a_trous ():
-    mot_a_trous=jeu.mot_trous_a_afficher()
+    mot_a_trous=nouveau_jeu.mot_trous_a_afficher()
     mot_a_trous_label.config(text=mot_a_trous)
     
 def choix_lettre_valider():
@@ -21,7 +35,7 @@ def choix_lettre_valider():
     choix_lettre = entree.get()
     entree.delete(0, tk.END) #efface la zone de saisie après validation
     # 2. le jeu traite la lettre
-    resultat=jeu.traiter_lettre(choix_lettre)
+    resultat=nouveau_jeu.traiter_lettre(choix_lettre)
     # 3. on met à jour tous les widgets avec le résultat
     update_mot_a_trous()
     update_nbre_essai_restants(resultat,choix_lettre)
@@ -31,15 +45,15 @@ def choix_lettre_valider():
         afficher_gagne_perdu(resultat)
 
 def update_nbre_essai_restants(resultat,choix_lettre):
-    resultat=jeu.traiter_lettre(choix_lettre)
+    resultat=nouveau_jeu.traiter_lettre(choix_lettre)
     nbre_essais_restants_label.config(text=f"Nombre d'essai restants: {resultat['essais']}")
     
 def messages(message,resultat):
     message_label.config(text=resultat['messages'])
     
 def update_liste_lettres_essayees_label(resultat, choix_lettre):
-    resultat=jeu.traiter_lettre(choix_lettre)
-    message_lettres_essayees =jeu.affichage_lettres_essayees(resultat['essais'],resultat["liste_lettres_essayes"])
+    resultat=nouveau_jeu.traiter_lettre(choix_lettre)
+    message_lettres_essayees =nouveau_jeu.affichage_lettres_essayees()
     liste_lettres_essayees_label.config(text=message_lettres_essayees)
 
 def clr_jeux_python_frame():
@@ -135,7 +149,7 @@ tk.Label(menu_jeu_mot_mystere_frame,
 btn_jeu_mystere=tk.Button(menu_jeu_mot_mystere_frame,
                           text="Le mot mystère",
                           font=("Arial",14),
-                          command=lambda : [clr_jeux_python_frame(),show_frame(jeu_python_frame), update_mot_a_trous(),nbre_essais_restants_label.config(text=f"Nombre d'essais restants: {jeu.essai}")]
+                          command=lancer_jeu
                           ).pack()
 ############## Jeux mystere Frame  def du frame
 tk.Label(jeu_python_frame,
@@ -200,7 +214,7 @@ btn_retour_menu_principal=tk.Button(jeu_python_frame,
 btn_rejouer=tk.Button(jeu_python_frame,
                           text="Rejouer",
                           font=("Arial",12),
-                          command=lambda : [show_frame(jeu_python_frame), update_mot_a_trous(),nbre_essais_restants_label.config(text=f"Nombre d'essais restants: {jeu.essai}")]
+                          command=lancer_jeu
 
                           ).pack()
 ########## gagné perdu frame###########""
@@ -225,7 +239,7 @@ btn_retour_menu_principal_2=tk.Button(gagne_perdu_frame,
 btn_rejouer2=tk.Button(gagne_perdu_frame,
                           text="Rejouer",
                           font=("Arial",12),
-                          command=lambda : [show_frame(jeu_python_frame), update_mot_a_trous(),nbre_essais_restants_label.config(text=f"Nombre d'essais restants: {jeu.essai}")]
+                          command=lancer_jeu
 
                           ).pack()
 
