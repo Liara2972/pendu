@@ -9,7 +9,7 @@ class Jeu :
 
     ####données qui ne changent pas
 
-    liste_mot = ["bateau", "évènement", "cahier", "bonheur" ]
+    liste_mot = ["bateau", "évènement", "cahier", "bonheur","château", "volcan", "mystère", "guitare", "ballon", "crocodile", "aventure", "pirate", "galaxie", "fromage", "parapluie", "ordinateur", "sirène", "montagne", "chocolat", "licorne", "jardin", "pirate", "tempête", "désert" ]
     chaine_accent="eéèêëaàâäiîïoôöuùûüyÿcç"
     liste_lettres_accents=["eéèêë", "aàâä", "iîï","oôö","uùûü","yÿ","cç"]
        
@@ -28,9 +28,19 @@ class Jeu :
         #listes des lettres déjà essayées
         self.liste_lettres_essayes =[]
         #nombre d'essais restants
+        self.essai = self.calcul_nombre_essai()
+    
+    def calcul_nombre_essai(self) :
         self.essai,_ = self.calcul_du_nombre_caracteres_uniques()
-        self.essai += 8
-        self.essai_max =self.essai+8
+        # essai : nombre d'essais restants
+        # essai_max : nombre d'essais au début du jeu
+        if self.essai >= 8 :
+            self.essai = 13
+            self.essai_max=13
+        else:
+            self.essai += 8
+            self.essai_max =self.essai+8
+        return self.essai, self.essai_max
         
     
     def calcul_du_nombre_caracteres_uniques(self):
@@ -162,6 +172,7 @@ class Jeu :
     
 
 if __name__ == "__main__":
-    
+    #pour tester les méthodes une à une 
     jeu1=Jeu()
-    print(jeu1.traiter_lettre("a"))
+    #print(jeu1.traiter_lettre("a"))
+    print(jeu1.calcul_nombre_essai())

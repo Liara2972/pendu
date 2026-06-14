@@ -119,6 +119,7 @@ class Fenetre1:
         self.liste_lettres_essayees_label.pack(pady=(10,10))
 
         self.entree = tk.Entry(self.jeu_python_frame)
+        self.entree.bind('<Return>',self.return_pressed)
         self.entree.pack()
 
         button = tk.Button(self.jeu_python_frame,
@@ -178,6 +179,8 @@ class Fenetre1:
     def bouton_quitter(self):
         sys.exit()
 
+    def return_pressed(self,event):
+        self.choix_lettre_valider()
     def update_mot_a_trous (self):
         mot_a_trous=self.nouveau_jeu.mot_trous_a_afficher()
         self.mot_a_trous_label.config(text=mot_a_trous)
@@ -229,19 +232,21 @@ class Fenetre1:
         
         mot=self.nouveau_jeu.mot_trous_a_afficher()
         self.mot_a_trous_label.config(text=mot)
-        
-        self.nbre_essais_restants_label.config(text=f"Nombre d'essais restants: {self.nouveau_jeu.essai}")
+
+        essais_restants,_=self.nouveau_jeu.calcul_nombre_essai()
+        self.nbre_essais_restants_label.config(text=f"Nombre d'essais restants: {essais_restants}")
 
     
     def afficher_gagne_perdu(self,resultat):
 
-        self.self.show_frame(self.gagne_perdu_frame)  
+        self.show_frame(self.gagne_perdu_frame)  
         self.gagne_perdu_label.config(text=resultat["messages"])
 
         
 
 if __name__ == "__main__":
 
+    # pour tester interface.py tout seul
     fenetre1= Fenetre1()
     fenetre1.show_frame(fenetre1.menu_principal_frame)
     fenetre1.fenetre.mainloop()
