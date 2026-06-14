@@ -1,4 +1,6 @@
 import interface 
 
-interface.show_frame(interface.menu_principal_frame)
-interface.fenetre.mainloop()
+fenetre1= interface.Fenetre1()
+fenetre1.show_frame(fenetre1.menu_principal_frame)
+fenetre1.fenetre.mainloop()
+

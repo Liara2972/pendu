@@ -159,7 +159,9 @@ class Jeu :
             message_lettres_essayees=""
         return message_lettres_essayees
 
-jeu=Jeu()    
+    
 
 if __name__ == "__main__":
-    pass
+    
+    jeu1=Jeu()
+    print(jeu1.traiter_lettre("a"))
