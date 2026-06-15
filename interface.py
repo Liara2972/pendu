@@ -176,7 +176,66 @@ class Fenetre1:
     #----------------------
     # PAGE DE DROITE
     #----------------------
-     # création du sous frame à droite
+        # création du sous frame à droite
+        self.image_right = tk.Frame(self.right_frame, background="pink")
+        #les frames sont empilés
+        self.image_right.place(relwidth=1, relheight=1) 
+
+        liste_images=liste_images=["git_pendu/image.jpg","git_pendu/image2.jpg","git_pendu/image3.png"]
+        image=random.choice(liste_images)
+        #ouvrir image ave PIL
+        self.image_pil=Image.open(image)
+        #largeur fixe de l'image
+        self.image_fixe_largeur = 400
+        self.ratio= self.image_pil.height / self.image_pil.width
+        #hauteur gardant le ratio hauteur largeur
+        self.image_fixe_hauteur = int(self.image_fixe_largeur*self.ratio)
+
+        #redimentionnement de l'image avec ratio
+        self.image_pil_resized=self.image_pil.resize((self.image_fixe_largeur,self.image_fixe_hauteur))
+    # tkinter ne sait pas utiliser les image de pillow
+    # PhotoImage crée un objet que tkinter comprend
+        self.image_photoimage=ImageTk.PhotoImage(self.image_pil_resized)
+    # Afficher l'image
+        self.image_label=tk.Label(self.image_right,image= self.image_photoimage,background="pink")
+        self.image_label.pack(fill="both",expand=True)
+        #permet de se lancer une fois toutes les 100 ms afin d'éviter les actions en boucle
+        self.fenetre.after(100, self.fenetre.bind, "<Configure>", self.agrandir_image)
+        #self.fenetre.bind("<Configure>",self.agrandir_image)
+
+
+
+    def agrandir_image (self,evenement):
+        #evenement est un OBJET
+        largeur = evenement.width
+        hauteur = evenement.height
+
+        #ratio image/fenêtre 
+        ratio_fenetre_image_width = float(self.image_fixe_largeur/largeur)
+        ratio_fenetre_image_height = float(self.image_fixe_hauteur/hauteur)
+        if ratio_fenetre_image_height>=ratio_fenetre_image_width :
+            self.image_largeur = int(ratio_fenetre_image_height*self.image_pil.width)
+            self.image_hauteur = int(ratio_fenetre_image_height*self.image_fixe_hauteur)
+        else :
+            self.image_largeur = int(ratio_fenetre_image_width*self.image_pil.width)
+            self.image_hauteur = int(ratio_fenetre_image_width*self.image_fixe_hauteur)
+
+        self.image_pil_red=self.image_pil.resize((self.image_largeur,self.image_hauteur))
+        self.image_photoimage=ImageTk.PhotoImage(self.image_pil_resized)
+        # Afficher l'image
+        self.image_label=tk.Label(self.image_right,image= self.image_photoimage,background="pink")
+        self.image_label.pack(fill="both",expand=True)
+        
+        """ 
+        self.image_pil.red=self.image_pil_resized.resize((self.image_largeur,self.image_hauteur))
+
+        image_red_photoimage=ImageTk.PhotoImage(self.image_pil.red)
+        self.image_label.config(image=image_red_photoimage)
+        # éviter que l'image soit supprimée
+        self.image_label.image = image_red_photoimage  """
+        
+
+    """ # création du sous frame à droite
         self.image_right = tk.Frame(self.right_frame, background="pink")
     #les frames sont empilés
         self.image_right.place(relwidth=1, relheight=1) 
@@ -207,7 +266,7 @@ class Fenetre1:
         image_red_photoimage=ImageTk.PhotoImage(image_red_pil)
         self.image_label.config(image=image_red_photoimage)
         # éviter que l'image soit supprimée
-        self.image_label.image = image_red_photoimage   
+        self.image_label.image = image_red_photoimage   """
 
     #########################
     #METHODES PAGE DE GAUCHE
