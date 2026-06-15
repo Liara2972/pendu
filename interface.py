@@ -1,6 +1,9 @@
 import tkinter as tk
+from PIL import Image, ImageTk
+import os
 import sys
 import jeu
+import random
 # on crée un objet (nouvelle partie) de class Jeu qui est dans le fichier jeu.py
 # nouveau_jeu =jeu.Jeu()
 #nombre_caracteres_uniques,_=jeu.calcul_du_nombre_caracteres_uniques()
@@ -22,7 +25,6 @@ class Fenetre1:
 
         self.left_frame = tk.Frame(self.fenetre, bg="lightblue")
         self.right_frame= tk.Frame(self.fenetre, bg ="white")
-
         # pack des frames pour les afficher
 
         self.left_frame.pack(side="left", fill="both", expand=True)
@@ -117,7 +119,6 @@ class Fenetre1:
                 font=("Arial",14),
                 bg="lightblue")
         self.liste_lettres_essayees_label.pack(pady=(10,10))
-
         self.entree = tk.Entry(self.jeu_python_frame)
         self.entree.bind('<Return>',self.return_pressed)
         self.entree.pack()
@@ -172,15 +173,52 @@ class Fenetre1:
     
         btn_rejouer2.pack()
 
-    ######################
-    #METHODES 
-    ######################
+    #----------------------
+    # PAGE DE DROITE
+    #----------------------
+     # création du sous frame à droite
+        self.image_right = tk.Frame(self.right_frame, background="pink")
+    #les frames sont empilés
+        self.image_right.place(relwidth=1, relheight=1) 
+
+        liste_images=["git_pendu/image.jpg","git_pendu/image2.jpg","git_pendu\image3.png"]
+        image=random.choice(liste_images)
+    # utilisation du module pillow pour charger l'image
+        #cwd = os.getcwd()
+        #image_path = cwd + "\\git_pendu\\image.jpg"
+        self.image_pil=Image.open(image)
+
+        self.image_pil=self.image_pil.resize((350,350))
+    # tkinter ne sait pas utiliser les image de pillow
+    # PhotoImage crée un objet que tkinter comprend
+        self.image_photoimage=ImageTk.PhotoImage(self.image_pil)
+    # Afficher l'image
+        self.image_label=tk.Label(self.image_right,image= self.image_photoimage,background="pink")
+        self.image_label.pack(fill="both",expand=True)
+
+        self.fenetre.bind("<Configure>",self.agrandir_image)
+
+
+    def agrandir_image (self,evenement):
+        #evenement est un OBJET
+        largeur = evenement.width
+        hauteur = evenement.width
+        image_red_pil=self.image_pil.resize((largeur,hauteur))
+        image_red_photoimage=ImageTk.PhotoImage(image_red_pil)
+        self.image_label.config(image=image_red_photoimage)
+        # éviter que l'image soit supprimée
+        self.image_label.image = image_red_photoimage   
+
+    #########################
+    #METHODES PAGE DE GAUCHE
+    #########################
     
     def bouton_quitter(self):
         sys.exit()
 
     def return_pressed(self,event):
         self.choix_lettre_valider()
+
     def update_mot_a_trous (self):
         mot_a_trous=self.nouveau_jeu.mot_trous_a_afficher()
         self.mot_a_trous_label.config(text=mot_a_trous)
