@@ -181,7 +181,7 @@ class Fenetre1:
         #les frames sont empilés
         self.image_right.place(relwidth=1, relheight=1) 
 
-        liste_images=liste_images=["git_pendu/image.jpg","git_pendu/image2.jpg","git_pendu/image3.png"]
+        liste_images=liste_images=["image.jpg","image2.jpg","image3.png"]
         image=random.choice(liste_images)
         #ouvrir image ave PIL
         self.image_pil=Image.open(image)
