@@ -200,9 +200,8 @@ class Fenetre1:
         self.image_label=tk.Label(self.image_right,image= self.image_photoimage,background="pink")
         self.image_label.pack(fill="both",expand=True)
         #permet de se lancer une fois toutes les 100 ms afin d'éviter les actions en boucle
-        self.fenetre.after(100, self.fenetre.bind, "<Configure>", self.agrandir_image)
+        #self.fenetre.after(100, self.fenetre.bind, "<Configure>", self.agrandir_image)
         #self.fenetre.bind("<Configure>",self.agrandir_image)
-
 
 
     def agrandir_image (self,evenement):
@@ -338,7 +337,6 @@ class Fenetre1:
 
         self.show_frame(self.gagne_perdu_frame)  
         self.gagne_perdu_label.config(text=resultat["messages"])
-
         
 
 if __name__ == "__main__":
